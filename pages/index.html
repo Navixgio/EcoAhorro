@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es" data-tamano-texto="mediano">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eco-Ahorro: Plataforma web para monitorear el consumo energético de tus dispositivos, evitar el gasto fantasma y reducir emisiones de CO2.">
+  <title>Eco-Ahorro | Tus hábitos generan un impacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="enlace-salto">Saltar al contenido principal</a>
+
+  <!-- Barra superior de accesibilidad -->
+  <div class="barra-accesibilidad" role="region" aria-label="Controles de accesibilidad visual">
+    <div class="contenedor barra-accesibilidad__interior">
+      <span class="barra-accesibilidad__etiqueta">Accesibilidad visual:</span>
+      <div class="barra-accesibilidad__controles">
+        <button type="button" id="BotonAlternarTramas" class="pildora-accesibilidad" aria-pressed="false">
+          <span class="pildora-accesibilidad__punto" aria-hidden="true"></span>
+          Tramas gráficas: <strong id="TextoEstadoTramas">Desactivadas</strong>
+        </button>
+
+        <div class="grupo-tamano-texto" role="group" aria-label="Tamaño de texto">
+          <span class="grupo-tamano-texto__etiqueta">Texto:</span>
+          <button type="button" class="boton-texto" data-tamano="pequeno" aria-pressed="false" aria-label="Texto pequeño">A-</button>
+          <button type="button" class="boton-texto esta-activo" data-tamano="mediano" aria-pressed="true" aria-label="Texto mediano">A</button>
+          <button type="button" class="boton-texto" data-tamano="grande" aria-pressed="false" aria-label="Texto grande">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado y navegación -->
+  <header class="encabezado-sitio">
+    <div class="contenedor encabezado-sitio__interior">
+      <a href="#inicio" class="marca" aria-label="Eco-Ahorro Inicio">
+        <span class="marca__icono" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </span>
+        <span class="marca__texto">
+          <strong>Eco-Ahorro</strong>
+          <small>Energía consciente</small>
+        </span>
+      </a>
+
+      <button type="button" id="BotonMenuMovil" class="boton-menu-movil" aria-expanded="false" aria-controls="MenuPrincipal" aria-label="Abrir menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="MenuPrincipal" class="menu-principal" aria-label="Navegación principal">
+        <ul class="menu-principal__lista">
+          <li><a href="#proyecto" class="menu-principal__enlace">El proyecto</a></li>
+          <li><a href="#simulador" class="menu-principal__enlace menu-principal__enlace--destacado">Simulador en vivo</a></li>
+          <li><a href="#beneficios" class="menu-principal__enlace">Beneficios</a></li>
+          <li><a href="#nosotros" class="menu-principal__enlace">Nosotros</a></li>
+          <li><a href="#ayuda" class="menu-principal__enlace">Ayuda y FAQ</a></li>
+        </ul>
+
+        <div class="zona-cuenta-cabecera" id="ZonaCuentaCabecera"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+      <div class="contenedor hero__rejilla">
+        <div class="hero__contenido">
+          <div class="insignia-superior">
+            <span class="insignia-superior__etiqueta" aria-hidden="true">ODS 7</span>
+            <span>Eficiencia energética desde el hogar</span>
+          </div>
+
+          <h1 class="hero__titulo">Cada kilovatio cuenta. Haz que tus hábitos también sumen.</h1>
+
+          <p class="hero__descripcion">
+            Identifica qué equipos consumen energía en silencio mientras estudias o trabajas desde casa,
+            estima su impacto real en soles y recibe alertas oportunas sin interrumpir tu rutina.
+          </p>
+
+          <div class="hero__acciones">
+            <a href="#simulador" class="boton boton--primario boton--grande">Probar simulador interactivo</a>
+            <a href="#proyecto" class="boton boton--borde boton--grande">Conocer cómo funciona</a>
+          </div>
+
+          <dl class="hero__metricas">
+            <div class="metrica-hero">
+              <dt>Tarifa referencial</dt>
+              <dd>S/ 0.78 / kWh</dd>
+            </div>
+            <div class="metrica-hero">
+              <dt>Lectura inclusiva</dt>
+              <dd>Alto contraste y tramas</dd>
+            </div>
+            <div class="metrica-hero">
+              <dt>Hardware extra</dt>
+              <dd>0 sensores requeridos</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tarjeta resumen sincronizada con el simulador -->
+        <aside class="tarjeta-hero" aria-label="Vista previa en vivo de consumo">
+          <div class="tarjeta-hero__cabecera">
+            <div>
+              <span class="tarjeta-hero__subtitulo">Monitorización activa</span>
+              <h2 class="tarjeta-hero__titulo">Resumen de hoy</h2>
+            </div>
+            <span class="etiqueta-estado etiqueta-estado--bajo" id="HeroChipEstado">
+              <span aria-hidden="true">●</span>
+              <span id="HeroTextoEstado">Consumo bajo</span>
+            </span>
+          </div>
+
+          <div class="tarjeta-hero__kpis">
+            <div class="bloque-kpi">
+              <span class="bloque-kpi__etiqueta">Consumo estimado</span>
+              <strong class="bloque-kpi__valor" id="HeroKwh">3.24 kWh</strong>
+            </div>
+            <div class="bloque-kpi bloque-kpi--dinero">
+              <span class="bloque-kpi__etiqueta">Costo aproximado</span>
+              <strong class="bloque-kpi__valor" id="HeroSoles">S/ 2.53</strong>
+            </div>
+          </div>
+
+          <div class="tarjeta-hero__detalle">
+            <div class="tarjeta-hero__fila">
+              <span>Mayor consumo detectado:</span>
+              <strong id="HeroEquipoMayor">Laptop de estudio (0.46 kWh)</strong>
+            </div>
+            <div class="tarjeta-hero__fila">
+              <span>Inactividad evitada esta semana:</span>
+              <strong class="texto-verde" id="HeroTiempoAhorrado">4 h 25 min</strong>
+            </div>
+          </div>
+
+          <a href="#simulador" class="boton boton--secundario boton--ancho-completo">Gestionar mis dispositivos</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sección El Proyecto -->
+    <section id="proyecto" class="seccion seccion--blanca">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="cabecera-seccion__numero">01 — EL PROBLEMA Y LA PROPUESTA</span>
+          <h2 class="cabecera-seccion__titulo">Entender tu energía es el primer paso para ahorrarla</h2>
+          <p class="cabecera-seccion__descripcion">
+            Dejar el monitor encendido al salir a almorzar, mantener la laptop conectada al 100% o no saber qué aparato infla el recibo de luz genera el llamado consumo fantasma.
+          </p>
+        </div>
+
+        <div class="rejilla-tarjetas rejilla-tarjetas--3">
+          <article class="tarjeta-info">
+            <div class="tarjeta-info__icono tarjeta-info__icono--azul" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3>Estudiantes universitarios</h3>
+            <p>
+              Evita dejar cargadores y laptops conectados por inercia durante jornadas largas de estudio sin distraerte en época de exámenes.
+            </p>
+          </article>
+
+          <article class="tarjeta-info">
+            <div class="tarjeta-info__icono tarjeta-info__icono--verde" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3>Teletrabajo y estudio remoto</h3>
+            <p>
+              Configura límites de inactividad para pantallas y periféricos, y apaga toda tu estación de trabajo con un solo toque al terminar el día.
+            </p>
+          </article>
+
+          <article class="tarjeta-info">
+            <div class="tarjeta-info__icono tarjeta-info__icono--ambar" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+              </svg>
+            </div>
+            <h3>Hogares sostenibles</h3>
+            <p>
+              Comprueba con datos tangibles cuánto CO₂ evitas al mes y descubre qué dispositivos lideran el gasto energético en tu vivienda.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador interactivo -->
+    <section id="simulador" class="seccion seccion--aplicacion">
+      <div class="contenedor">
+        <div class="cabecera-seccion cabecera-seccion--dividida">
+          <div>
+            <span class="cabecera-seccion__numero">02 — PLATAFORMA INTERACTIVA</span>
+            <h2 class="cabecera-seccion__titulo">Panel de Control Eco-Ahorro</h2>
+            <p class="cabecera-seccion__descripcion">
+              Registra tus equipos, programa alertas de inactividad, consulta tu ranking de consumo y ajusta la visualización según tus preferencias.
+            </p>
+          </div>
+          <div>
+            <button type="button" id="BotonRestaurarDatos" class="boton boton--fantasma boton--pequeno">
+              Restaurar datos de ejemplo
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenedor principal de pestañas -->
+        <div class="marco-aplicacion">
+          <div class="pestanas-app" role="tablist" aria-label="Módulos de Eco-Ahorro">
+            <button type="button" role="tab" id="PestanaResumen" class="pestana-app esta-activa" aria-selected="true" aria-controls="PanelResumen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="9" rx="1"/>
+                <rect x="14" y="3" width="7" height="5" rx="1"/>
+                <rect x="14" y="12" width="7" height="9" rx="1"/>
+                <rect x="3" y="16" width="7" height="5" rx="1"/>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+
+            <button type="button" role="tab" id="PestanaDispositivos" class="pestana-app" aria-selected="false" aria-controls="PanelDispositivos">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              <span>Mis Dispositivos</span>
+              <span class="contador-pestana" id="ContadorDispositivos">4</span>
+            </button>
+
+            <button type="button" role="tab" id="PestanaAlertas" class="pestana-app" aria-selected="false" aria-controls="PanelAlertas">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <span>Alertas y Hábitos</span>
+              <span class="contador-pestana" id="ContadorAlertas">2</span>
+            </button>
+
+            <button type="button" role="tab" id="PestanaImpacto" class="pestana-app" aria-selected="false" aria-controls="PanelImpacto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span>Impacto Ambiental</span>
+            </button>
+
+            <button type="button" role="tab" id="PestanaAjustes" class="pestana-app" aria-selected="false" aria-controls="PanelAjustes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Accesibilidad y Cuenta</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Dashboard -->
+          <div id="PanelResumen" class="panel-app esta-activo" role="tabpanel" aria-labelledby="PestanaResumen">
+            <div class="barra-superior-panel">
+              <div>
+                <h3 class="titulo-panel">Resumen de consumo y monitorización</h3>
+                <p class="subtitulo-panel">Cálculo basado en los dispositivos activos y horas diarias registradas.</p>
+              </div>
+
+              <div class="selector-periodo" role="group" aria-label="Filtrar consumo por periodo">
+                <button type="button" class="boton-periodo esta-activo" data-periodo="hoy" aria-pressed="true">Hoy</button>
+                <button type="button" class="boton-periodo" data-periodo="semana" aria-pressed="false">Semana</button>
+                <button type="button" class="boton-periodo" data-periodo="mes" aria-pressed="false">Mes</button>
+              </div>
+            </div>
+
+            <div class="rejilla-kpis">
+              <article class="tarjeta-dato">
+                <div class="tarjeta-dato__cabecera">
+                  <span class="tarjeta-dato__etiqueta">Consumo global (<span id="EtiquetaPeriodo">Hoy</span>)</span>
+                  <span class="tarjeta-dato__subdato" id="WattsActivosTexto">123 W activos ahora</span>
+                </div>
+                <div>
+                  <strong class="tarjeta-dato__numero" id="TotalKwhTexto">1.13 kWh</strong>
+                </div>
+                <div id="InsigniaNivelConsumo"></div>
+              </article>
+
+              <article class="tarjeta-dato">
+                <div class="tarjeta-dato__cabecera">
+                  <span class="tarjeta-dato__etiqueta">Estimación de costo económico</span>
+                  <span class="tarjeta-dato__subdato">Tarifa ref. S/ 0.78 / kWh</span>
+                </div>
+                <div>
+                  <strong class="tarjeta-dato__numero texto-azul" id="TotalSolesTexto">S/ 0.88</strong>
+                </div>
+                <p class="tarjeta-dato__nota">Estimación referencial según pliego residencial vigente.</p>
+              </article>
+
+              <article class="tarjeta-dato">
+                <div class="tarjeta-dato__cabecera">
+                  <span class="tarjeta-dato__etiqueta">Inactividad evitada</span>
+                  <span class="tarjeta-dato__subdato texto-verde">Hábito positivo</span>
+                </div>
+                <div>
+                  <strong class="tarjeta-dato__numero texto-verde" id="TiempoEvitadoTexto">4 h 25 min</strong>
+                </div>
+                <p class="tarjeta-dato__nota">Tiempo acumulado al apagar equipos tras recibir alertas.</p>
+              </article>
+            </div>
+
+            <div class="rejilla-dashboard">
+              <!-- Gráfico de barras por horario -->
+              <article class="tarjeta-panel">
+                <div class="tarjeta-panel__cabecera">
+                  <div>
+                    <h4>Distribución de consumo por horario</h4>
+                    <p class="tarjeta-panel__descripcion">Selecciona una barra para inspeccionar el detalle exacto.</p>
+                  </div>
+                  <div class="leyenda-triple" aria-label="Leyenda de niveles de consumo">
+                    <span class="item-leyenda">
+                      <span class="muestra-leyenda trama-baja" aria-hidden="true"></span>
+                      <span>Bajo</span>
+                    </span>
+                    <span class="item-leyenda">
+                      <span class="muestra-leyenda trama-media" aria-hidden="true"></span>
+                      <span>Medio</span>
+                    </span>
+                    <span class="item-leyenda">
+                      <span class="muestra-leyenda trama-alta" aria-hidden="true"></span>
+                      <span>Alto</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="grafico-barras" id="GraficoBarrasHorario" role="img" aria-label="Gráfico de barras de consumo energético por franjas horarias"></div>
+                <div class="caja-lectura-grafico" id="LecturaGrafico" aria-live="polite">
+                  Selecciona cualquier barra del gráfico para ver su consumo y nivel de alerta.
+                </div>
+              </article>
+
+              <!-- Top 3 y acciones rápidas -->
+              <div class="columna-lateral-dashboard">
+                <article class="tarjeta-panel">
+                  <div class="tarjeta-panel__cabecera">
+                    <div>
+                      <h4>Top 3 dispositivos de mayor consumo</h4>
+                      <p class="tarjeta-panel__descripcion">Prioriza estos equipos para lograr mayor ahorro.</p>
+                    </div>
+                  </div>
+                  <ol class="lista-top-dispositivos" id="ListaTopDispositivos"></ol>
+                </article>
+
+                <article class="tarjeta-panel tarjeta-panel--accion">
+                  <h4>Cierre rápido de estación</h4>
+                  <p class="tarjeta-panel__descripcion">
+                    ¿Terminaste de estudiar o trabajar? Pasa todos tus equipos activos a estado apagado en un solo paso.
+                  </p>
+                  <div class="pila-botones">
+                    <button type="button" id="BotonApagadoGeneral" class="boton boton--peligro boton--ancho-completo">
+                      Apagado general de equipos
+                    </button>
+                    <button type="button" id="BotonSimularCierreJornada" class="boton boton--borde boton--ancho-completo">
+                      Simular alerta de cierre de jornada
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Mis Dispositivos -->
+          <div id="PanelDispositivos" class="panel-app" role="tabpanel" aria-labelledby="PestanaDispositivos" hidden>
+            <div class="barra-superior-panel">
+              <div>
+                <h3 class="titulo-panel">Mis dispositivos registrados</h3>
+                <p class="subtitulo-panel">Añade tus equipos, organízalos por habitación y controla su estado lógico On/Off.</p>
+              </div>
+              <button type="button" id="BotonAbrirNuevoDispositivo" class="boton boton--primario">
+                + Añadir dispositivo
+              </button>
+            </div>
+
+            <div class="barra-filtros" role="group" aria-label="Filtrar dispositivos por habitación">
+              <button type="button" class="filtro-habitacion esta-activo" data-habitacion="Todas">Todas</button>
+              <button type="button" class="filtro-habitacion" data-habitacion="Oficina">Oficina</button>
+              <button type="button" class="filtro-habitacion" data-habitacion="Dormitorio">Dormitorio</button>
+              <button type="button" class="filtro-habitacion" data-habitacion="Sala">Sala</button>
+            </div>
+
+            <div class="rejilla-dispositivos" id="ListaDispositivos"></div>
+          </div>
+
+          <!-- Panel 3: Alertas y Hábitos -->
+          <div id="PanelAlertas" class="panel-app" role="tabpanel" aria-labelledby="PestanaAlertas" hidden>
+            <div class="barra-superior-panel">
+              <div>
+                <h3 class="titulo-panel">Alertas de inactividad y hábitos</h3>
+                <p class="subtitulo-panel">Programa avisos contextuales para evitar que tus equipos queden encendidos en vano.</p>
+              </div>
+            </div>
+
+            <div class="rejilla-alertas">
+              <article class="tarjeta-panel">
+                <h4>Crear regla de inactividad</h4>
+                <form id="FormularioCrearAlerta" class="formulario-app" novalidate>
+                  <div class="grupo-campo">
+                    <label for="SelectDispositivoAlerta">Dispositivo a monitorear</label>
+                    <select id="SelectDispositivoAlerta" required></select>
+                  </div>
+
+                  <div class="fila-dos-columnas">
+                    <div class="grupo-campo">
+                      <label for="InputMinutosAlerta">Límite de inactividad (minutos)</label>
+                      <input type="number" id="InputMinutosAlerta" min="5" max="480" value="30" required>
+                    </div>
+
+                    <div class="grupo-campo">
+                      <label for="SelectTipoAlerta">Tipo de aviso</label>
+                      <select id="SelectTipoAlerta">
+                        <option value="Inactividad prolongada">Inactividad prolongada</option>
+                        <option value="Cierre de jornada">Cierre de jornada</option>
+                        <option value="Meta diaria de consumo">Meta diaria de consumo</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <p class="mensaje-error" id="ErrorFormularioAlerta" role="alert" hidden></p>
+
+                  <button type="submit" class="boton boton--primario boton--ancho-completo">Guardar regla de alerta</button>
+                </form>
+
+                <hr class="separador">
+
+                <h4>Horario de estudio / trabajo (Modo Concentración)</h4>
+                <p class="tarjeta-panel__descripcion">Silencia avisos no urgentes mientras estás en clase o reunión.</p>
+                <form id="FormularioHorarioConcentracion" class="formulario-app" novalidate>
+                  <div class="fila-dos-columnas">
+                    <div class="grupo-campo">
+                      <label for="InputHoraInicio">Hora de inicio</label>
+                      <input type="time" id="InputHoraInicio" value="08:30" required>
+                    </div>
+                    <div class="grupo-campo">
+                      <label for="InputHoraFin">Hora de fin</label>
+                      <input type="time" id="InputHoraFin" value="18:00" required>
+                    </div>
+                  </div>
+                  <label class="fila-casilla">
+                    <input type="checkbox" id="CasillaConcentracionActiva">
+                    <span>Activar Modo Concentración en este bloque horario</span>
+                  </label>
+                  <p class="mensaje-error" id="ErrorFormularioHorario" role="alert" hidden></p>
+                  <button type="submit" class="boton boton--borde boton--pequeno">Guardar horario</button>
+                </form>
+              </article>
+
+              <article class="tarjeta-panel">
+                <div class="tarjeta-panel__cabecera">
+                  <div>
+                    <h4>Reglas configuradas</h4>
+                    <p class="tarjeta-panel__descripcion">Prueba cualquier alerta al instante para validar cómo responde.</p>
+                  </div>
+                </div>
+                <div class="lista-alertas" id="ListaAlertas"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 4: Impacto Ambiental -->
+          <div id="PanelImpacto" class="panel-app" role="tabpanel" aria-labelledby="PestanaImpacto" hidden>
+            <div class="barra-superior-panel">
+              <div>
+                <h3 class="titulo-panel">Reportes e impacto ambiental</h3>
+                <p class="subtitulo-panel">Traduce tu ahorro energético en emisiones de CO₂ evitadas y analiza tu evolución mensual.</p>
+              </div>
+            </div>
+
+            <div class="rejilla-kpis rejilla-kpis--2">
+              <article class="tarjeta-dato tarjeta-dato--ecologica">
+                <div class="tarjeta-dato__cabecera">
+                  <span class="tarjeta-dato__etiqueta">Emisiones de CO₂ evitadas</span>
+                  <span class="tarjeta-dato__subdato">Factor SEIN Perú: 0.42 kg CO₂/kWh</span>
+                </div>
+                <div>
+                  <strong class="tarjeta-dato__numero texto-verde" id="ImpactoCo2Texto">6.85 kg CO₂</strong>
+                </div>
+                <p class="tarjeta-dato__nota" id="ImpactoArbolesTexto">
+                  Equivale aproximadamente al trabajo de absorción de 4 árbol(es) joven(es) durante un mes.
+                </p>
+              </article>
+
+              <article class="tarjeta-dato">
+                <div class="tarjeta-dato__cabecera">
+                  <span class="tarjeta-dato__etiqueta">Ahorro acumulado del mes</span>
+                  <span class="tarjeta-dato__subdato texto-verde">-18% frente al mes pasado</span>
+                </div>
+                <div>
+                  <strong class="tarjeta-dato__numero texto-azul" id="ImpactoSolesMesTexto">S/ 12.71</strong>
+                </div>
+                <p class="tarjeta-dato__nota">Calculado a partir de horas de standby evitadas y apagados oportunos.</p>
+              </article>
+            </div>
+
+            <article class="tarjeta-panel">
+              <div class="tarjeta-panel__cabecera">
+                <div>
+                  <h4>Comparativa mensual de consumo (últimos 4 meses)</h4>
+                  <p class="tarjeta-panel__descripcion">Evolución de kWh consumidos tras adoptar alertas contextuales.</p>
+                </div>
+                <span class="etiqueta-estado etiqueta-estado--bajo">Tendencia favorable</span>
+              </div>
+
+              <div class="grafico-mensual" id="GraficoBarrasMensual"></div>
+            </article>
+          </div>
+
+          <!-- Panel 5: Accesibilidad y Cuenta -->
+          <div id="PanelAjustes" class="panel-app" role="tabpanel" aria-labelledby="PestanaAjustes" hidden>
+            <div class="barra-superior-panel">
+              <div>
+                <h3 class="titulo-panel">Preferencias de accesibilidad y perfil</h3>
+                <p class="subtitulo-panel">Personaliza la lectura visual de Eco-Ahorro y gestiona tu sesión.</p>
+              </div>
+            </div>
+
+            <div class="rejilla-ajustes">
+              <article class="tarjeta-panel">
+                <h4>Sistema de Triple Identificación Visual</h4>
+                <p class="tarjeta-panel__descripcion">
+                  Para evitar depender únicamente del color (verde, ámbar o rojo), activa las tramas geométricas diferenciadas en todos los gráficos e indicadores.
+                </p>
+
+                <label class="tarjeta-interruptor" for="CasillaTramasAjustes">
+                  <div>
+                    <strong>Activar tramas gráficas y patrones</strong>
+                    <span>Añade rayas diagonales en consumo alto y punteado en consumo medio.</span>
+                  </div>
+                  <input type="checkbox" id="CasillaTramasAjustes" class="entrada-casilla">
+                </label>
+
+                <div class="bloque-ajustes">
+                  <span class="bloque-ajustes__titulo">Escala de tamaño tipográfico</span>
+                  <div class="opciones-tamano-texto" role="group" aria-label="Seleccionar tamaño de fuente">
+                    <button type="button" class="boton-opcion-tamano" data-tamano="pequeno">Pequeño (90%)</button>
+                    <button type="button" class="boton-opcion-tamano esta-activo" data-tamano="mediano">Mediano (100%)</button>
+                    <button type="button" class="boton-opcion-tamano" data-tamano="grande">Grande (115%)</button>
+                  </div>
+                </div>
+
+                <label class="tarjeta-interruptor" for="CasillaNotificacionesAjustes">
+                  <div>
+                    <strong>Notificaciones emergentes globales</strong>
+                    <span>Permite mostrar avisos en pantalla cuando se cumpla una alerta.</span>
+                  </div>
+                  <input type="checkbox" id="CasillaNotificacionesAjustes" class="entrada-casilla" checked>
+                </label>
+              </article>
+
+              <article class="tarjeta-panel" id="TarjetaCuentaAjustes"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Beneficios -->
+    <section id="beneficios" class="seccion seccion--blanca">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <span class="cabecera-seccion__numero">03 — POR QUÉ ECO-AHORRO</span>
+          <h2 class="cabecera-seccion__titulo">Diseñado para integrarse a tu rutina sin fricciones</h2>
+        </div>
+
+        <div class="rejilla-tarjetas rejilla-tarjetas--4">
+          <article class="tarjeta-beneficio">
+            <span class="tarjeta-beneficio__numero">01</span>
+            <h3>Métricas en Soles</h3>
+            <p>Traduce al instante los kilovatios-hora a moneda local para entender el impacto real en tu recibo.</p>
+          </article>
+
+          <article class="tarjeta-beneficio">
+            <span class="tarjeta-beneficio__numero">02</span>
+            <h3>Alertas accionables</h3>
+            <p>Apaga un equipo o pospón el aviso 30 minutos (Snooze) si estás en medio de una clase o reunión.</p>
+          </article>
+
+          <article class="tarjeta-beneficio">
+            <span class="tarjeta-beneficio__numero">03</span>
+            <h3>Inclusivo por diseño</h3>
+            <p>Alto contraste, tipografía Inter legible y tramas visuales pensadas para usuarios con daltonismo.</p>
+          </article>
+
+          <article class="tarjeta-beneficio">
+            <span class="tarjeta-beneficio__numero">04</span>
+            <h3>Sin hardware extra</h3>
+            <p>Funciona desde el primer minuto con el registro manual de tus dispositivos, sin exigir enchufes costosos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros" class="seccion seccion--tenue">
+      <div class="contenedor rejilla-nosotros">
+        <div>
+          <span class="cabecera-seccion__numero">04 — QUIÉNES SOMOS</span>
+          <h2 class="cabecera-seccion__titulo">Tecnología con propósito ambiental y enfoque centrado en las personas</h2>
+          <p class="texto-nosotros">
+            Eco-Ahorro nace como una iniciativa desarrollada por estudiantes de Ingeniería de Sistemas de Información e Ingeniería de Software de la Universidad Peruana de Ciencias Aplicadas (UPC), enfocada en resolver la falta de visibilidad sobre el consumo eléctrico cotidiano.
+          </p>
+          <p class="texto-nosotros">
+            Nuestro enfoque combina usabilidad, accesibilidad visual y principios de sostenibilidad alineados con la eficiencia energética en el hogar.
+          </p>
+        </div>
+
+        <div class="columna-mision">
+          <article class="tarjeta-info">
+            <h3>Nuestra misión</h3>
+            <p>
+              Brindar herramientas digitales claras, inclusivas y sin fricciones que ayuden a estudiantes y trabajadores remotos a reducir su consumo energético evitable.
+            </p>
+          </article>
+          <article class="tarjeta-info">
+            <h3>Nuestra visión</h3>
+            <p>
+              Consolidarnos como una plataforma referente en gestión de hábitos energéticos domésticos, escalando hacia la integración domótica e inteligencia predictiva.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Ayuda y Contacto -->
+    <section id="ayuda" class="seccion seccion--blanca">
+      <div class="contenedor rejilla-ayuda">
+        <div>
+          <span class="cabecera-seccion__numero">05 — SOPORTE Y PREGUNTAS FRECUENTES</span>
+          <h2 class="cabecera-seccion__titulo">Resuelve tus dudas sobre el cálculo y uso</h2>
+
+          <div class="grupo-campo">
+            <label for="BuscadorFaq">Buscar en preguntas frecuentes</label>
+            <input type="search" id="BuscadorFaq" placeholder="Ej. Watts, tarifa, daltonismo, CO2...">
+          </div>
+
+          <div class="lista-faq" id="ListaFaq">
+            <details class="item-faq" open>
+              <summary>¿Cómo calcula Eco-Ahorro el consumo en kWh y el costo en Soles?</summary>
+              <p>
+                Multiplicamos la potencia nominal de cada dispositivo (en Watts) por las horas de uso registradas, dividiendo entre 1,000 para obtener los kilovatios-hora (kWh). Luego aplicamos la tarifa residencial referencial de S/ 0.78 por kWh.
+              </p>
+            </details>
+
+            <details class="item-faq">
+              <summary>¿Necesito comprar enchufes inteligentes para usar la plataforma?</summary>
+              <p>
+                No. Esta versión funciona mediante registro manual y control lógico On/Off sin requerir sensores adicionales, permitiendo empezar a medir hábitos desde el primer día.
+              </p>
+            </details>
+
+            <details class="item-faq">
+              <summary>¿Cómo funciona el Sistema de Triple Identificación Visual para daltonismo?</summary>
+              <p>
+                Ningún estado depende solo del color. Cada nivel de consumo (Bajo, Medio, Alto) combina colores de alto contraste, etiquetas textuales explícitas y patrones geométricos (rayas diagonales y puntos) activables desde la barra superior.
+              </p>
+            </details>
+
+            <details class="item-faq">
+              <summary>¿Cómo se calcula la equivalencia de emisiones de CO₂ evitadas?</summary>
+              <p>
+                Utilizamos el factor de emisión referencial del sistema eléctrico peruano (0.42 kg de CO₂ por cada kWh ahorrado) para mostrar el impacto ambiental tangible de tus desconexiones.
+              </p>
+            </details>
+          </div>
+          <p id="TextoFaqVacio" class="nota-vacia" hidden>No se encontraron preguntas que coincidan con tu búsqueda.</p>
+        </div>
+
+        <aside class="tarjeta-panel">
+          <h3>Envíanos tus comentarios</h3>
+          <p class="tarjeta-panel__descripcion">
+            ¿Tienes sugerencias sobre la plataforma o consultas sobre el proyecto? Escríbenos.
+          </p>
+
+          <form id="FormularioContacto" class="formulario-app" novalidate>
+            <div class="grupo-campo">
+              <label for="ContactoNombre">Nombre completo</label>
+              <input type="text" id="ContactoNombre" placeholder="Ej. Mariana Torres" required>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="ContactoCorreo">Correo electrónico</label>
+              <input type="email" id="ContactoCorreo" placeholder="mariana@ejemplo.com" required>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="ContactoAsunto">Asunto</label>
+              <input type="text" id="ContactoAsunto" placeholder="Consulta o sugerencia de mejora" required>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="ContactoMensaje">Mensaje</label>
+              <textarea id="ContactoMensaje" rows="4" placeholder="Cuéntanos tu experiencia con Eco-Ahorro..." required></textarea>
+            </div>
+
+            <p class="mensaje-error" id="ErrorFormularioContacto" role="alert" hidden></p>
+            <button type="submit" class="boton boton--primario boton--ancho-completo">Enviar mensaje</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-sitio">
+    <div class="contenedor pie-sitio__interior">
+      <div>
+        <strong class="pie-sitio__marca">Eco-Ahorro</strong>
+        <p class="pie-sitio__texto">
+          Plataforma de gestión de hábitos energéticos alineada a la ODS 7 (Energía asequible y no contaminante).
+        </p>
+      </div>
+
+      <div class="pie-sitio__enlaces">
+        <a href="#simulador">Simulador</a>
+        <a href="#ayuda">Preguntas frecuentes</a>
+        <button type="button" id="BotonAbrirPrivacidad" class="boton-enlace-pie">
+          Términos y Política de Privacidad (Ley N.º 29733)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ventanas modales -->
+
+  <!-- Modal Dispositivo -->
+  <div id="ModalDispositivo" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="TituloModalDispositivo" hidden>
+    <div class="modal-caja">
+      <div class="modal-caja__cabecera">
+        <h3 id="TituloModalDispositivo">Añadir nuevo dispositivo</h3>
+        <button type="button" class="modal-cerrar" data-cerrar-modal="ModalDispositivo" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <form id="FormularioDispositivo" class="formulario-app" novalidate>
+        <input type="hidden" id="IdDispositivo">
+
+        <div class="grupo-campo">
+          <label for="NombreDispositivo">Nombre del dispositivo</label>
+          <input type="text" id="NombreDispositivo" placeholder="Ej. Monitor externo 24 pulgadas" required>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="grupo-campo">
+            <label for="WattsDispositivo">Potencia estimada (Watts)</label>
+            <input type="number" id="WattsDispositivo" min="1" max="5000" value="45" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="HorasDispositivo">Uso diario promedio (horas)</label>
+            <input type="number" id="HorasDispositivo" min="0.5" max="24" step="0.5" value="6" required>
+          </div>
+        </div>
+
+        <div class="fila-dos-columnas">
+          <div class="grupo-campo">
+            <label for="IconoDispositivo">Categoría e ícono</label>
+            <select id="IconoDispositivo">
+              <option value="laptop">Laptop / Computadora</option>
+              <option value="monitor">Monitor / Pantalla</option>
+              <option value="router">Router / Red Wi-Fi</option>
+              <option value="celular">Celular / Cargador</option>
+              <option value="lampara">Lámpara / Iluminación</option>
+              <option value="televisor">Televisor / Consola</option>
+              <option value="ventilador">Ventilador / Climatización</option>
+              <option value="electrodomestico">Electrodoméstico</option>
+            </select>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="HabitacionDispositivo">Habitación</label>
+            <select id="HabitacionDispositivo">
+              <option value="Oficina">Oficina</option>
+              <option value="Dormitorio">Dormitorio</option>
+              <option value="Sala">Sala</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="FrecuenciaDispositivo">Frecuencia de uso</label>
+          <select id="FrecuenciaDispositivo">
+            <option value="Uso constante">Uso constante</option>
+            <option value="Uso ocasional">Uso ocasional</option>
+            <option value="Siempre conectado">Siempre conectado</option>
+          </select>
+        </div>
+
+        <p class="mensaje-error" id="ErrorFormularioDispositivo" role="alert" hidden></p>
+
+        <div class="modal-caja__acciones">
+          <button type="button" class="boton boton--borde" data-cerrar-modal="ModalDispositivo">Cancelar</button>
+          <button type="submit" class="boton boton--primario">Guardar dispositivo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Notificación Push -->
+  <div id="ModalNotificacionPush" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="TituloAlertaPush" hidden>
+    <div class="modal-caja modal-caja--alerta">
+      <div class="etiqueta-alerta-push">AVISO DE INACTIVIDAD</div>
+      <h3 id="TituloAlertaPush">¿Quieres apagar este equipo?</h3>
+      <p id="CuerpoAlertaPush" class="texto-modal">
+        Tu equipo lleva un periodo prolongado inactivo. Apagarlo evitará consumo fantasma innecesario.
+      </p>
+      <div class="modal-caja__acciones modal-caja__acciones--apiladas">
+        <button type="button" id="BotonPushApagar" class="boton boton--primario boton--ancho-completo">
+          Entendido, apagar equipo ahora
+        </button>
+        <button type="button" id="BotonPushPosponer" class="boton boton--borde boton--ancho-completo">
+          Posponer 30 min (Snooze)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación -->
+  <div id="ModalConfirmacion" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="TituloModalConfirmacion" hidden>
+    <div class="modal-caja">
+      <div class="modal-caja__cabecera">
+        <h3 id="TituloModalConfirmacion">Confirmar acción</h3>
+        <button type="button" class="modal-cerrar" data-cerrar-modal="ModalConfirmacion" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="CuerpoModalConfirmacion" class="texto-modal"></p>
+      <div class="modal-caja__acciones">
+        <button type="button" class="boton boton--borde" data-cerrar-modal="ModalConfirmacion">Cancelar</button>
+        <button type="button" id="BotonConfirmarAccion" class="boton boton--peligro">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cuenta -->
+  <div id="ModalCuenta" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="TituloModalCuenta" hidden>
+    <div class="modal-caja">
+      <div class="modal-caja__cabecera">
+        <h3 id="TituloModalCuenta">Iniciar sesión en Eco-Ahorro</h3>
+        <button type="button" class="modal-cerrar" data-cerrar-modal="ModalCuenta" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="pestanas-cuenta">
+        <button type="button" id="PestanaLogin" class="pestana-cuenta esta-activa">Iniciar sesión</button>
+        <button type="button" id="PestanaRegistro" class="pestana-cuenta">Crear cuenta</button>
+      </div>
+
+      <form id="FormularioCuenta" class="formulario-app" novalidate>
+        <div class="grupo-campo" id="GrupoNombreCuenta" hidden>
+          <label for="InputNombreCuenta">Nombre completo</label>
+          <input type="text" id="InputNombreCuenta" placeholder="Ej. Fabricio Mendoza">
+        </div>
+
+        <div class="grupo-campo">
+          <label for="InputCorreoCuenta">Correo electrónico</label>
+          <input type="email" id="InputCorreoCuenta" placeholder="usuario@upc.edu.pe" required>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="InputClaveCuenta">Contraseña (mínimo 8 caracteres)</label>
+          <input type="password" id="InputClaveCuenta" placeholder="••••••••" required>
+        </div>
+
+        <p class="mensaje-error" id="ErrorFormularioCuenta" role="alert" hidden></p>
+
+        <button type="submit" class="boton boton--primario boton--ancho-completo" id="BotonEnviarCuenta">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Privacidad -->
+  <div id="ModalPrivacidad" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="TituloModalPrivacidad" hidden>
+    <div class="modal-caja modal-caja--ancha">
+      <div class="modal-caja__cabecera">
+        <h3 id="TituloModalPrivacidad">Términos de Uso y Política de Privacidad</h3>
+        <button type="button" class="modal-cerrar" data-cerrar-modal="ModalPrivacidad" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="contenido-legal">
+        <p><strong>1. Protección de Datos Personales (Ley N.º 29733 - Perú):</strong></p>
+        <p>
+          Eco-Ahorro resguarda la confidencialidad de los hábitos domésticos, horarios de estudio o trabajo y registros de dispositivos ingresados por el usuario. Los datos almacenados en esta versión web permanecen localmente en el navegador del usuario y no se comparten con terceros.
+        </p>
+        <p><strong>2. Naturaleza de las estimaciones energéticas:</strong></p>
+        <p>
+          Los cálculos en kilovatios-hora (kWh), costos aproximados en Soles (S/) y equivalencias de emisiones de CO₂ constituyen estimaciones referenciales basadas en la potencia nominal declarada por el usuario.
+        </p>
+        <p><strong>3. Derechos del usuario:</strong></p>
+        <p>
+          En cualquier momento puedes editar tus dispositivos, desactivar notificaciones, restaurar los valores iniciales o cerrar tu sesión.
+        </p>
+      </div>
+      <div class="modal-caja__acciones">
+        <button type="button" class="boton boton--primario" data-cerrar-modal="ModalPrivacidad">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avisos flotantes -->
+  <div id="ContenedorAvisos" class="contenedor-avisos" role="status" aria-live="polite"></div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
